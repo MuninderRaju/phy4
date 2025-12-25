@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Mock Test - Part 4</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f2f1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00796b, #009688); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00796b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00796b; }
+        #submit-btn { width: 100%; padding: 15px; background: #00796b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00796b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #00796b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 4</h1>
+        <p>Refraction & Lenses - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 4 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The bending of light as it passes from one medium to another is: | కాంతి ఒక యానకం నుండి మరొక యానకంలోకి ప్రవేశించినప్పుడు వంగి ప్రయాణించడాన్ని ఏమంటారు?", options: ["Reflection | పరావర్తనం", "Refraction | వక్రీభవనం", "Dispersion | విక్షేపణం", "Diffraction | వివర్తనం"], correct: 1 },
+        { q: "2. When light enters from a rarer to a denser medium, it bends: | కాంతి విరళ యానకం నుండి సాంద్ర యానకంలోకి ప్రవేశించినప్పుడు అది ఎటు వంగుతుంది?", options: ["Away from normal | లంబానికి దూరంగా", "Towards the normal | లంబం వైపుకు", "Goes straight | తిన్నగా వెళుతుంది", "Reflected back | పరావర్తనం చెందుతుంది"], correct: 1 },
+        { q: "3. The ratio of the speed of light in vacuum to its speed in a medium is: | శూన్యంలో కాంతి వేగానికి, యానకంలో కాంతి వేగానికి గల నిష్పత్తిని ఏమంటారు?", options: ["Reflection index", "Refractive index | వక్రీభవన గుణకం", "Magnification", "Power of lens"], correct: 1 },
+        { q: "4. Which material has the highest refractive index? | ఏ పదార్థానికి వక్రీభవన గుణకం అత్యధికంగా ఉంటుంది?", options: ["Glass | గాజు", "Water | నీరు", "Diamond | వజ్రం", "Ice | మంచు"], correct: 2 },
+        { q: "5. Snell's Law is expressed as: | స్నెల్ నియమం యొక్క రూపం ఏది?", options: ["sin i / sin r = constant | sin i / sin r = స్థిరాంకం", "sin r / sin i = constant", "sin i * sin r = constant", "i = r"], correct: 0 },
+        { q: "6. A convex lens is also known as: | కుంభాకార కటకాన్ని ఏమని పిలుస్తారు?", options: ["Diverging lens | వికేంద్రీకరణ కటకం", "Converging lens | కేంద్రీకరణ కటకం", "Plane lens", "None"], correct: 1 },
+        { q: "7. The unit of Power of a lens is: | కటక సామర్థ్యం యొక్క ప్రమాణం ఏమిటి?", options: ["Watt", "Dioptre | డయాప్టర్", "Metre", "Joule"], correct: 1 },
+        { q: "8. Which lens is used to correct Myopia (Short-sightedness)? | హ్రస్వదృష్టి (Myopia) నివారణకు ఏ కటకాన్ని వాడతారు?", options: ["Convex lens | కుంభాకార కటకం", "Concave lens | పుటాకార కటకం", "Cylindrical lens", "Bifocal lens"], correct: 1 },
+        { q: "9. The phenomenon responsible for the twinkling of stars is: | నక్షత్రాలు మెరవడానికి కారణమైన దృగ్విషయం ఏది?", options: ["Reflection", "Atmospheric Refraction | వాతావరణ వక్రీభవనం", "Dispersion", "Scattering"], correct: 1 },
+        { q: "10. In the human eye, the image is formed on the: | మానవ కంటిలో ప్రతిబింబం ఎక్కడ ఏర్పడుతుంది?", options: ["Cornea", "Iris", "Retina | నేత్ర పటలం (రెటినా)", "Lens"], correct: 2 },
+        { q: "11. The splitting of white light into its seven constituent colors is: | తెల్లని కాంతి ఏడు రంగులుగా విడిపోవడాన్ని ఏమంటారు?", options: ["Reflection", "Refraction", "Dispersion | విక్షేపణం", "Scattering"], correct: 2 },
+        { q: "12. What is the least distance of distinct vision for a normal adult eye? | ఆరోగ్యవంతుడైన మనిషి కంటి కనీస స్పష్ట దృష్టి దూరం ఎంత?", options: ["25 cm | 25 సెం.మీ", "2.5 cm", "Infinity", "100 cm"], correct: 0 },
+        { q: "13. Mirage is an example of: | ఎండమావులు ఏర్పడటం దేనికి ఉదాహరణ?", options: ["Reflection", "Refraction only", "Total Internal Reflection | సంపూర్ణాంతర పరావర్తనం", "Dispersion"], correct: 2 },
+        { q: "14. Which lens is used in a magnifying glass? | భూతద్దంలో (Magnifying glass) ఏ కటకాన్ని వాడతారు?", options: ["Concave lens", "Convex lens | కుంభాకార కటకం", "Plane glass", "None"], correct: 1 },
+        { q: "15. The focal length of a lens is 2m. Its power is: | ఒక కటకం నాభ్యాంతరం 2మీ. దాని సామర్థ్యం ఎంత?", options: ["2 D", "0.5 D | 0.5 D", "-2 D", "1 D"], correct: 1 },
+        { q: "16. Critical angle depends on: | సందిగ్ధ కోణం దేనిపై ఆధారపడుతుంది?", options: ["Color of light | కాంతి రంగు", "Nature of media | యానకాల స్వభావం", "Both A and B | A మరియు B రెండూ", "None"], correct: 2 },
+        { q: "17. Why does a pencil dipped in water appear bent? | నీటిలో ముంచిన పెన్సిల్ వంగినట్లు ఎందుకు కనిపిస్తుంది?", options: ["Reflection", "Refraction | వక్రీభవనం", "Scattering", "Diffraction"], correct: 1 },
+        { q: "18. A concave lens always forms which type of image? | పుటాకార కటకం ఎల్లప్పుడూ ఎటువంటి ప్రతిబింబాన్ని ఏర్పరుస్తుంది?", options: ["Real and Inverted", "Virtual, Erect and Diminished | మిథ్యా, నిటారు మరియు చిన్న ప్రతిబింబం", "Real and Erect", "Virtual and Enlarged"], correct: 1 },
+        { q: "19. Total internal reflection occurs when light travels from: | సంపూర్ణాంతర పరావర్తనం ఎప్పుడు జరుగుతుంది?", options: ["Rarer to Denser", "Denser to Rarer medium | సాంద్ర యానకం నుండి విరళ యానకంలోకి", "Vacuum to Air", "Same media"], correct: 1 },
+        { q: "20. Rainbow is formed due to: | ఇంద్రధనస్సు దేని వల్ల ఏర్పడుతుంది?", options: ["Dispersion", "Refraction", "Total Internal Reflection", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "21. The central part of the eye that controls the amount of light entering is: | కంటిలోకి ప్రవేశించే కాంతిని నియంత్రించే భాగం ఏది?", options: ["Cornea", "Pupil | కనుపాప", "Retina", "Sclera"], correct: 1 },
+        { q: "22. Presbyopia is corrected by using: | చత్వారం (Presbyopia) నివారణకు ఏమి వాడతారు?", options: ["Concave lens", "Convex lens", "Bifocal lens | ద్వినాభీ కటకం", "Cylindrical lens"], correct: 2 },
+        { q: "23. Optical fibers work on the principle of: | ఆప్టికల్ ఫైబర్లు ఏ సూత్రంపై పనిచేస్తాయి?", options: ["Refraction", "Scattering", "Total Internal Reflection | సంపూర్ణాంతర పరావర్తనం", "Dispersion"], correct: 2 },
+        { q: "24. If a lens has a power of -2.0 D, it is a: | కటక సామర్థ్యం -2.0 D అయితే అది ఏ కటకం?", options: ["Convex lens", "Concave lens | పుటాకార కటకం", "Plane glass", "Bifocal lens"], correct: 1 },
+        { q: "25. The sky appears blue due to: | ఆకాశం నీలం రంగులో కనిపించడానికి కారణం:", options: ["Refraction", "Scattering of light | కాంతి పరిక్షేపణం", "Dispersion", "Reflection"], correct: 1 },
+        { q: "26. Why do we see the sun a few minutes before actual sunrise? | సూర్యోదయానికి ముందే సూర్యుడు కనిపించడానికి కారణం:", options: ["Scattering", "Atmospheric Refraction | వాతావరణ వక్రీభవనం", "Reflection", "Dispersion"], correct: 1 },
+        { q: "27. Hypermetropia is corrected by: | దూరదృష్టి (Hypermetropia) నివారణకు వాడేది:", options: ["Concave lens", "Convex lens | కుంభాకార కటకం", "Bifocal lens", "None"], correct: 1 },
+        { q: "28. Lens formula is given by: | కటక సూత్రం ఏది?", options: ["1/f = 1/v - 1/u | 1/f = 1/v - 1/u", "1/f = 1/v + 1/u", "f = v + u", "m = h/h'"], correct: 0 },
+        { q: "29. The color of light that bends the most during dispersion is: | విక్షేపణంలో అత్యధికంగా వంగే కాంతి రంగు ఏది?", options: ["Red | ఎరుపు", "Yellow", "Violet | ఊదా", "Green"], correct: 2 },
+        { q: "30. The changing of focal length of the eye lens is called: | కంటి కటకం తన నాభ్యాంతరాన్ని మార్చుకోవడాన్ని ఏమంటారు?", options: ["Reflection", "Refraction", "Accommodation | సర్దుబాటు", "Dispersion"], correct: 2 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
